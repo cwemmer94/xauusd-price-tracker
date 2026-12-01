@@ -74,7 +74,9 @@ elif session_time.weekday() == 4 and session_time.hour >= 12 and session_time.ho
 #For loop to check bars for the hourly interval and check what session it currently is
 if session == "Asia":
     session_start = session_time.replace(hour = 18, minute = 0, second = 0, microsecond = 0)
-    session_end = session_time.replace(hour = 3, minute = 0, second = 0, microsecond = 0) + timedelta(days = 1)
+    if session_time.hour < 3:
+        session_start = session_start - timedelta(days = 1)
+    session_end = session_start + timedelta(hours = 9)
 if session == "London":
     session_start = session_time.replace(hour = 3, minute = 0, second = 0, microsecond = 0)
     session_end = session_time.replace(hour = 9, minute = 0, second = 0, microsecond = 0)
